@@ -32,7 +32,3 @@ mvn clean test
 ```bash
 allure serve target/allure-results
 ```
-
-## Status
-
-Completed
