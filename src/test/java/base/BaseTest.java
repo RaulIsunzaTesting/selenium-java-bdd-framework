@@ -18,7 +18,6 @@ public class BaseTest {
     public void setUp() {
         DriverFactory.initializeDriver();
         // no se guarda el driver en variable, se usa direct desde el ThreadLocal y abre la URL
-        System.out.println("HILO: " + Thread.currentThread().getId() + " - Abriendo navegador");
         DriverFactory.getDriver().get(ConfigurationReader.getProperty(ConfigKeys.URL));
     }
 
