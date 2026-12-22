@@ -10,7 +10,7 @@ public class SeleniumBDDTests extends BaseTest {
 
     @Test
     public void validLogin() {
-        System.out.println(driver.getTitle());
+        System.out.println(getDriver().getTitle());
         LoginPage loginPage = new LoginPage();
         InventoryPage inventoryPage = loginPage.login("standard_user", "secret_sauce");
         Assert.assertEquals(inventoryPage.getPageTitle(), "Products");

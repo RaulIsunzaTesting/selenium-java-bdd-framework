@@ -5,12 +5,8 @@ import core.ConfigurationReader;
 import core.DriverFactory;
 import io.cucumber.java.After;
 import io.cucumber.java.Before;
-import io.cucumber.java.Scenario;
-import org.openqa.selenium.WebDriver;
 
 public class Hooks {
-    protected WebDriver driver;
-
     @Before
     public void setUp() {
         DriverFactory.initializeDriver();
@@ -18,7 +14,8 @@ public class Hooks {
     }
 
     @After
-    public void tearDown(Scenario scenario) {
+    public void tearDown() {
+        // quit con remove() para limpiar el hilo
         DriverFactory.quitDriver();
     }
 }

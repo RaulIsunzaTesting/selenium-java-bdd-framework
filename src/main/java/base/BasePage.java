@@ -1,5 +1,7 @@
 package base;
 
+import core.ConfigKeys;
+import core.ConfigurationReader;
 import core.DriverFactory;
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
@@ -18,8 +20,9 @@ public class BasePage {
     protected WebDriverWait wait;
 
     public BasePage() {
+        long timeout = Long.parseLong(ConfigurationReader.getProperty(ConfigKeys.EXPLICIT_TIMEOUT));
         this.driver = DriverFactory.getDriver();
-        this.wait = new WebDriverWait(driver, Duration.ofSeconds(5));
+        this.wait = new WebDriverWait(driver, Duration.ofSeconds(timeout));
     }
 
     protected void click(By locator, String elementName) {

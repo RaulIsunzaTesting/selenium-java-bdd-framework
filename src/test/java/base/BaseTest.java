@@ -13,13 +13,13 @@ import utils.EnvironmentManager;
 
 @Listeners(TestListener.class)
 public class BaseTest {
-    protected WebDriver driver;
 
     @BeforeMethod
     public void setUp() {
         DriverFactory.initializeDriver();
-        driver = DriverFactory.getDriver();
-        driver.get(ConfigurationReader.getProperty(ConfigKeys.URL));
+        // no se guarda el driver en variable, se usa direct desde el ThreadLocal y abre la URL
+        System.out.println("HILO: " + Thread.currentThread().getId() + " - Abriendo navegador");
+        DriverFactory.getDriver().get(ConfigurationReader.getProperty(ConfigKeys.URL));
     }
 
     @AfterMethod
@@ -30,5 +30,10 @@ public class BaseTest {
     @BeforeSuite
     public void beforeSuite() {
         EnvironmentManager.createEnvironmentFile();
+    }
+
+    // método helper para uso fácil del driver
+    protected WebDriver getDriver() {
+        return DriverFactory.getDriver();
     }
 }
